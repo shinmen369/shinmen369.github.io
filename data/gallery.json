@@ -38,5 +38,29 @@
   {
     "filename": "chitwan.jpg",
     "description": "nature and wildlife"
+  },
+  {
+    "filename": "ghorepani-trail.jpg",
+    "description": "ghorepani trail"
+  },
+  {
+    "filename": "guide-profile.jpg",
+    "description": "chandra in uk"
+  },
+  {
+    "filename": "gurung-village.jpg",
+    "description": "gurung village"
+  },
+  {
+    "filename": "himalayas.jpg",
+    "description": "everest"
+  },
+  {
+    "filename": "langtang.jpg",
+    "description": "langtang"
+  },
+  {
+    "filename": "swiss-alps.jpg",
+    "description": "swiss alps"
   }
 ]
