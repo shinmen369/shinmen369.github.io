@@ -30,7 +30,7 @@ const components = { Image };
 export default function About({ frontmatter, mdxSource }) {
   return (
     <div className="bg-white text-gray-900 min-h-screen p-6 max-w-7xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8 text-center">{frontmatter.title}</h1>
+      <h1 className="text-3xl font-bold mb-8 text-center">{frontmatter.title}</h1>
       <article className="prose prose-lg max-w-none">
         <MDXRemote {...mdxSource} components={components} />
       </article>
