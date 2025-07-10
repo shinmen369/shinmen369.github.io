@@ -1,0 +1,158 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import { serialize } from "next-mdx-remote/serialize";
+import { MDXRemote } from "next-mdx-remote";
+import rehypeRaw from "rehype-raw";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import Image from "next/image";
+import Link from "next/link";
+
+// Helpers to load other treks and blogs (as before)
+function getOtherTreks(currentSlug) {
+  const trekDir = path.join(process.cwd(), "treks");
+  const files = fs.readdirSync(trekDir);
+
+  return files
+    .filter((filename) => filename.replace(".md", "") !== currentSlug)
+    .map((filename) => {
+      const filePath = path.join(trekDir, filename);
+      const fileContent = fs.readFileSync(filePath, "utf-8");
+      const { data, content } = matter(fileContent);
+      const excerpt = data.excerpt || content.split("\n").find(Boolean)?.slice(0, 100) || '';
+      return {
+        slug: filename.replace(".md", ""),
+        title: data.title,
+        thumbnail: data.thumbnail || "/images/himalayas.jpg",
+        excerpt,
+      };
+    });
+}
+
+function getOtherBlogs() {
+  const blogDir = path.join(process.cwd(), "blogs");
+  const files = fs.readdirSync(blogDir);
+
+  return files.map((filename) => {
+    const filePath = path.join(blogDir, filename);
+    const fileContent = fs.readFileSync(filePath, "utf-8");
+    const { data, content } = matter(fileContent);
+    const excerpt = data.excerpt || content.split("\n").find(Boolean)?.slice(0, 100) || '';
+    return {
+      slug: filename.replace(".md", ""),
+      title: data.title,
+      thumbnail: data.thumbnail || "/images/himalayas.jpg",
+      excerpt,
+    };
+  });
+}
+
+export async function getStaticPaths() {
+  const files = fs.readdirSync(path.join(process.cwd(), "treks"));
+  const paths = files.map((file) => ({
+    params: { slug: file.replace(".md", "") },
+  }));
+  return { paths, fallback: false };
+}
+
+export async function getStaticProps({ params: { slug } }) {
+  const filePath = path.join(process.cwd(), "treks", `${slug}.md`);
+  const markdownWithMeta = fs.readFileSync(filePath, "utf-8");
+
+  const { data: frontmatter, content } = matter(markdownWithMeta);
+
+  const mdxSource = await serialize(content, {
+    mdxOptions: {
+      remarkPlugins: [remarkGfm],
+      rehypePlugins: [rehypeRaw, rehypeSlug, rehypeAutolinkHeadings],
+      format: "mdx",
+    },
+  });
+
+  const otherTreks = getOtherTreks(slug);
+  const otherBlogs = getOtherBlogs();
+
+  return {
+    props: {
+      frontmatter,
+      mdxSource,
+      otherTreks,
+      otherBlogs,
+    },
+  };
+}
+
+
+export default function TrekPage({ frontmatter, mdxSource, otherTreks, otherBlogs }) {
+  return (
+    <div className="bg-white text-gray-900 min-h-screen px-4 py-6 max-w-7xl mx-auto">
+      <Link href="/travels" className="text-blue-600 hover:underline mb-4 block">
+        ← Back to Itineraries
+      </Link>
+
+      <div className="flex flex-col md:flex-row gap-8">
+        {/* Main Content */}
+        <div className="md:flex-1">
+          <h1 className="text-3xl font-bold mb-4">{frontmatter.title}</h1>
+
+          <div className="w-full mb-6">
+            <Image
+              src={frontmatter.thumbnail}
+              alt={frontmatter.title}
+              width={1200}
+              height={500}
+              className="w-full h-auto rounded shadow"
+            />
+          </div>
+
+          <article className="prose prose-lg max-w-none">
+            <MDXRemote {...mdxSource} />
+          </article>
+        </div>
+
+        {/* Sidebar */}
+        <aside className="md:w-96 sticky top-20 self-start space-y-8">
+          <section>
+            <h2 className="text-xl font-semibold mb-4">Other Blogs</h2>
+            <ul className="space-y-4">
+              {otherBlogs.map(({ slug, title, thumbnail, excerpt }) => (
+                <li key={slug} className="flex items-start gap-3">
+                  <Link href={`/blog/${slug}`} className="block w-20 h-16 relative rounded shadow-md hover:shadow-lg shrink-0">
+                    <Image src={thumbnail} alt={title} fill className="object-cover" />
+                  </Link>
+                  <div>
+                    <Link href={`/blog/${slug}`} className="font-semibold text-blue-600 hover:underline">
+                      {title}
+                    </Link>
+                    <p className="text-sm text-gray-600 line-clamp-3">{excerpt}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-4">Other Treks</h2>
+            <ul className="space-y-4">
+              {otherTreks.map(({ slug, title, thumbnail, excerpt }) => (
+                <li key={slug} className="flex items-start gap-3">
+                  <Link href={`/travel/${slug}`} className="block w-20 h-16 relative rounded shadow-md hover:shadow-lg shrink-0">
+                    <Image src={thumbnail} alt={title} fill className="object-cover" />
+                  </Link>
+                  <div>
+                    <Link href={`/travel/${slug}`} className="font-semibold text-blue-600 hover:underline">
+                      {title}
+                    </Link>
+                    <p className="text-sm text-gray-600 line-clamp-3">{excerpt}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}

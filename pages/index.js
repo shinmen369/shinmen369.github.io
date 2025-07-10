@@ -1,115 +1,160 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import Slideshow from "../components/Slideshow";
+import Link from "next/link";
 import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const getBlogPreviews = () => {
+  const blogDir = path.join(process.cwd(), "blogs");
+  const files = fs.readdirSync(blogDir).slice(0, 3);
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  return files.map((filename) => {
+    const fullPath = path.join(blogDir, filename);
+    const fileContents = fs.readFileSync(fullPath, "utf-8");
+    const { data } = matter(fileContents);
 
-export default function Home() {
+    return {
+      title: data.title,
+      date: data.date,
+      thumbnail: data.thumbnail || "/images/himalayas.jpg",
+      slug: filename.replace(".mdx", ""),
+    };
+  });
+};
+
+const getTrekPreviews = () => {
+  const trekDir = path.join(process.cwd(), "treks");
+  const files = fs.readdirSync(trekDir).slice(0, 3);
+
+  return files.map((filename) => {
+    const fullPath = path.join(trekDir, filename);
+    const fileContents = fs.readFileSync(fullPath, "utf-8");
+    const { data } = matter(fileContents);
+
+    return {
+      slug: filename.replace(".mdx", ""),
+      frontmatter: {
+        title: data.title,
+        thumbnail: data.thumbnail || "/images/himalayas.jpg",
+        excerpt: data.excerpt || "",
+      },
+    };
+  });
+};
+
+export async function getStaticProps() {
+  const filePath = path.join(process.cwd(), "about.mdx");
+  const fileContent = fs.readFileSync(filePath, "utf-8");
+  const { data: aboutMeFrontmatter } = matter(fileContent);
+
+  const blogPreviews = getBlogPreviews();
+  const treks = getTrekPreviews();
+
+  return {
+    props: {
+      aboutMeFrontmatter,
+      blogPreviews,
+      treks,
+    },
+  };
+}
+
+export default function Home({ aboutMeFrontmatter, blogPreviews, treks }) {
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              pages/index.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="bg-white text-gray-900">
+      <Slideshow />
+
+      {/* About Me Box */}
+      <section className="max-w-5xl mx-auto mt-12 px-4">
+        <h2 className="text-3xl font-bold mb-6 text-center">About Me</h2>
+        <Link
+          href="/about"
+          className="group flex flex-col md:flex-row gap-6 items-center border rounded-lg p-4 shadow hover:shadow-md transition"
+        >
+          {/* Image Left */}
+          <div className="relative w-48 h-48 flex-shrink-0 rounded overflow-hidden border border-gray-200">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src={aboutMeFrontmatter.thumbnail}
+              alt={aboutMeFrontmatter.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 192px"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          </div>
+
+          {/* Text Right */}
+          <div className="text-lg text-left md:flex-1">
+            <p className="text-gray-700 text-base leading-relaxed">
+              {aboutMeFrontmatter.excerpt}
+            </p>
+            <span className="text-blue-600 hover:underline font-semibold mt-4 inline-block">
+              Read more →
+            </span>
+          </div>
+        </Link>
+      </section>
+
+      {/* Latest Blogs */}
+      <section className="max-w-6xl mx-auto mt-16 px-4">
+        <h2 className="text-3xl font-bold mb-6 text-center">Latest Blogs</h2>
+        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+          {blogPreviews.map((blog, i) => (
+            <Link
+              href={`/blog/${blog.slug}`}
+              key={i}
+              className="block border rounded-lg overflow-hidden shadow hover:shadow-md transition"
+            >
+              <div className="relative w-full h-48">
+                <Image
+                  src={blog.thumbnail}
+                  alt={blog.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  priority={i === 0}
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-xl font-semibold mb-2">{blog.title}</h3>
+                <p className="text-sm text-gray-600">{blog.date}</p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Featured Treks */}
+      <section className="max-w-6xl mx-auto mt-16 px-4">
+        <h2 className="text-3xl font-bold mb-6 text-center">Featured Treks</h2>
+        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+          {treks.map((trek, i) => (
+            <Link
+              href={`/travel/${trek.slug}`}
+              key={i}
+              className="block border rounded-lg overflow-hidden shadow hover:shadow-md transition"
+            >
+              <div className="relative w-full h-48">
+                <Image
+                  src={trek.frontmatter.thumbnail}
+                  alt={trek.frontmatter.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="text-xl font-semibold mb-2">
+                  {trek.frontmatter.title}
+                </h3>
+                <p className="text-sm text-gray-600">
+                  {trek.frontmatter.excerpt}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,31 @@
+{
+  "author": "Chandra Khand",
+  "websiteName": "Trekking Nepal",
+  "motto": "Explore. Discover. Experience.",
+  "contact": {
+    "email": "info@trekguidenepal.com",
+    "phone": "+977-1234567890"
+  },
+  "socials": [
+    {
+      "name": "Facebook",
+      "icon": "FaFacebook",
+      "url": "https://facebook.com"
+    },
+    {
+      "name": "Instagram",
+      "icon": "FaInstagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "name": "Twitter",
+      "icon": "FaTwitter",
+      "url": "https://twitter.com"
+    },
+    {
+      "name": "YouTube",
+      "icon": "FaYoutube",
+      "url": "https://youtube.com"
+    }
+  ]
+}

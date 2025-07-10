@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "image1.jpg",
+    "description": "View from Everest Base Camp"
+  },
+  {
+    "filename": "image3.jpg",
+    "description": "Annapurna Circuit sunrise"
+  },
+  {
+    "filename": "image2.jpg",
+    "description": "the amazon river"
+  },
+  {
+    "filename": "kathmandu.jpg",
+    "description": "Cultural capital"
+  },
+  {
+    "filename": "bhaktapur.jpg",
+    "description": "Clean City"
+  },
+  {
+    "filename": "mustang.jpg",
+    "description": "Cultural encounter in Mustang"
+  },
+  {
+    "filename": "poonhill.jpg",
+    "description": "annapurna dhaulagiri sunrise"
+  },
+  {
+    "filename": "pokhara.jpg",
+    "description": "tourism hub of nepal"
+  },
+  {
+    "filename": "gosaikunda.jpg",
+    "description": "beautiful lake"
+  },
+  {
+    "filename": "chitwan.jpg",
+    "description": "nature and wildlife"
+  }
+]
