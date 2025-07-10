@@ -1,0 +1,98 @@
+[
+  {
+    "type": "blog",
+    "title": "Trekking to Everest Base Camp",
+    "slug": "blog1",
+    "thumbnail": "/images/everest.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Wildlife Adventures in Chitwan National Park",
+    "slug": "blog10",
+    "thumbnail": "/images/chitwan.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Langtang Valley Adventure",
+    "slug": "blog2",
+    "thumbnail": "/images/langtang.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Annapurna Circuit Experience",
+    "slug": "blog3",
+    "thumbnail": "/images/annapurna.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Mustang: The Last Forbidden Kingdom",
+    "slug": "blog4",
+    "thumbnail": "/images/mustang.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Sunrise at Poon Hill, Ghorepani",
+    "slug": "blog5",
+    "thumbnail": "/images/poonhill.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Exploring Bhaktapur Durbar Square",
+    "slug": "blog6",
+    "thumbnail": "/images/bhaktapur.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Discovering Kathmandu Durbar Square",
+    "slug": "blog7",
+    "thumbnail": "/images/kathmandu.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "A Pilgrimage to Gosaikunda Lake",
+    "slug": "blog8",
+    "thumbnail": "/images/gosaikunda.jpg"
+  },
+  {
+    "type": "blog",
+    "title": "Exploring the Beauty of Pokhara",
+    "slug": "blog9",
+    "thumbnail": "/images/pokhara.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Annapurna Circuit Trek",
+    "slug": "annapurna-circuit",
+    "thumbnail": "/images/treks/annapurna.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Everest Base Camp Trek",
+    "slug": "everest-base-camp",
+    "thumbnail": "/images/treks/everest.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Gokyo Lakes Trek",
+    "slug": "gokyo-lakes",
+    "thumbnail": "/images/treks/gokyo.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Langtang Valley Trek",
+    "slug": "langtang-valley",
+    "thumbnail": "/images/treks/langtang.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Manaslu Circuit Trek",
+    "slug": "manaslu-circuit",
+    "thumbnail": "/images/treks/manaslu.jpg"
+  },
+  {
+    "type": "trek",
+    "title": "Poon Hill Trek – 2 Days",
+    "slug": "poonhill",
+    "thumbnail": "/images/poonhill.jpg"
+  }
+]

@@ -41,7 +41,7 @@ export default function Travels({ treks }) {
 
   return (
     <div className="bg-white text-gray-900 min-h-screen p-6">
-      <h1 className="text-4xl font-bold mb-8 text-center">Trek Itineraries</h1>
+      <h1 className="text-4xl font-bold mb-8 text-center">Travel Itineraries</h1>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
         {treks.slice(0, visibleCount).map(({ slug, frontmatter }) => (
           <Link
