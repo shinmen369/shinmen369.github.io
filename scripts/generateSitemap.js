@@ -6,7 +6,7 @@ const path = require("path");
 const matter = require("gray-matter");
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.trekguidenepal.com").replace(/\/$/, "");
+  "https://shinmen369.github.io").replace(/\/$/, "");
 const outputFile = path.join(process.cwd(), "public", "sitemap.xml");
 
 const STATIC_ROUTES = [
@@ -42,13 +42,17 @@ function generate() {
   ];
 
   const today = new Date().toISOString().slice(0, 10);
+
+  // Directory-style URLs to match next.config `trailingSlash: true`
+  const withSlash = (p) => (p === "/" || p.endsWith("/") ? p : `${p}/`);
+
   const xml = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
     ...urls.map(({ path: p, priority, lastmod }) =>
       [
         `  <url>`,
-        `    <loc>${SITE_URL}${p}</loc>`,
+        `    <loc>${SITE_URL}${withSlash(p)}</loc>`,
         `    <lastmod>${lastmod || today}</lastmod>`,
         `    <changefreq>${p === "/" || p.startsWith("/blog") || p.startsWith("/treks") ? "weekly" : "monthly"}</changefreq>`,
         `    <priority>${priority}</priority>`,
