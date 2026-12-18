@@ -1,98 +1,162 @@
 [
   {
     "type": "blog",
-    "title": "Trekking to Everest Base Camp",
-    "slug": "blog1",
-    "thumbnail": "/images/everest.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Wildlife Adventures in Chitwan National Park",
-    "slug": "blog10",
-    "thumbnail": "/images/chitwan.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Langtang Valley Adventure",
-    "slug": "blog2",
-    "thumbnail": "/images/langtang.jpg"
-  },
-  {
-    "type": "blog",
     "title": "Annapurna Circuit Experience",
-    "slug": "blog3",
-    "thumbnail": "/images/annapurna.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Mustang: The Last Forbidden Kingdom",
-    "slug": "blog4",
-    "thumbnail": "/images/mustang.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Sunrise at Poon Hill, Ghorepani",
-    "slug": "blog5",
-    "thumbnail": "/images/poonhill.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Exploring Bhaktapur Durbar Square",
-    "slug": "blog6",
-    "thumbnail": "/images/bhaktapur.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "Discovering Kathmandu Durbar Square",
-    "slug": "blog7",
-    "thumbnail": "/images/kathmandu.jpg"
-  },
-  {
-    "type": "blog",
-    "title": "A Pilgrimage to Gosaikunda Lake",
-    "slug": "blog8",
-    "thumbnail": "/images/gosaikunda.jpg"
+    "slug": "annapurna-circuit-experience",
+    "thumbnail": "/images/annapurna.jpg",
+    "excerpt": "From rice terraces to a 5,416-metre pass, the circuit walks through every climate Nepal holds.",
+    "date": "2023-12-12",
+    "category": "Treks",
+    "keywords": "annapurna circuit experience from rice terraces to a 5,416-metre pass, the circuit walks through every climate nepal holds. treks the annapurna circuit is the trek i recommend when someone asks which single route shows them the most of nepal. in about two weeks you pass through tropical lowlands, pine forest, arid trans-himalayan desert, and a high snow pass — a range of landscapes that usually takes three separate treks to see. the route we traditionally start from besisahar and follow the marsyangdi valley up through chame"
   },
   {
     "type": "blog",
     "title": "Exploring the Beauty of Pokhara",
-    "slug": "blog9",
-    "thumbnail": "/images/pokhara.jpg"
+    "slug": "beauty-of-pokhara",
+    "thumbnail": "/images/pokhara.jpg",
+    "excerpt": "Phewa Lake, Sarangkot sunrise, and the Annapurnas reflected in still water — Nepal at its most relaxed.",
+    "date": "2025-07-04",
+    "category": "Nature",
+    "keywords": "exploring the beauty of pokhara phewa lake, sarangkot sunrise, and the annapurnas reflected in still water — nepal at its most relaxed. nature i have arrived in pokhara from every direction — by bus from kathmandu, on foot down from the annapurna trails, and by air — and the sight of phewa lake with the mountains behind it never gets old. it is the easiest place in nepal to slow down. the lake and the mountains phewa lake is the centre of the city. in the early morning it is mirror-still, and on a good day you can see machhapuchhre and t"
+  },
+  {
+    "type": "blog",
+    "title": "Exploring Bhaktapur Durbar Square",
+    "slug": "bhaktapur-durbar-square",
+    "thumbnail": "/images/bhaktapur.jpg",
+    "excerpt": "Fifty-five carved windows, clay pottery, and living Malla-era streets in Nepal's best-preserved medieval city.",
+    "date": "2025-07-01",
+    "category": "Culture",
+    "keywords": "exploring bhaktapur durbar square fifty-five carved windows, clay pottery, and living malla-era streets in nepal's best-preserved medieval city. culture whenever i have a spare afternoon in the valley, i take the short bus ride east to bhaktapur. of the three durbar squares in the kathmandu valley, this is the one that still feels most like the city of the malla kings. a square built by artisans the plaza is framed by the 55-window palace, the golden gate, and the nyatapola temple, a five-roofed pagoda that has stood through two centuries of earth"
+  },
+  {
+    "type": "blog",
+    "title": "Trekking to Everest Base Camp",
+    "slug": "everest-base-camp-trek",
+    "thumbnail": "/images/everest.jpg",
+    "excerpt": "Fourteen days up the Khumbu: Sherpa villages, thin air, and the glacier at the foot of the world.",
+    "date": "2023-10-05",
+    "category": "Treks",
+    "keywords": "trekking to everest base camp fourteen days up the khumbu: sherpa villages, thin air, and the glacier at the foot of the world. treks i have walked the everest base camp trail more times than i can count, and it still stops me mid-step. this is not a technical climb, but it is a serious walk into thin air, and that is exactly what makes it one of the most satisfying journeys in the himalayas. the trail the classic route runs from lukla at 2,860 metres to base camp at 5,364 metres over roughly twelve trekking days. from lukla you"
+  },
+  {
+    "type": "blog",
+    "title": "A Pilgrimage to Gosaikunda Lake",
+    "slug": "gosaikunda-lake-pilgrimage",
+    "thumbnail": "/images/gosaikunda.jpg",
+    "excerpt": "Eighteen sacred lakes at 4,380 metres, where Hindu pilgrims and trekkers share the same cold, clear water.",
+    "date": "2025-07-03",
+    "category": "Nature",
+    "keywords": "a pilgrimage to gosaikunda lake eighteen sacred lakes at 4,380 metres, where hindu pilgrims and trekkers share the same cold, clear water. nature gosaikunda is the trek i recommend when someone wants mountains with a spiritual dimension. it sits high in langtang national park at 4,380 metres, ringed by snow peaks, and it has been sacred to hindus and buddhists for centuries. the climb through laurebina the route usually begins from dhunche or syabrubesi and climbs through forest of oak, rhododendron, and fir. the trees thin as we ascend, an"
+  },
+  {
+    "type": "blog",
+    "title": "Discovering Kathmandu Durbar Square",
+    "slug": "kathmandu-durbar-square",
+    "thumbnail": "/images/kathmandu.jpg",
+    "excerpt": "Living goddesses, Malla palaces, and a hundred temples within one noisy, endlessly fascinating plaza.",
+    "date": "2025-07-02",
+    "category": "Culture",
+    "keywords": "discovering kathmandu durbar square living goddesses, malla palaces, and a hundred temples within one noisy, endlessly fascinating plaza. culture kathmandu durbar square is where i take first-time visitors on their first morning in the city. it is loud, crowded, and damaged by the 2015 earthquake — and still one of the most extraordinary places in nepal. palaces and temples the square was the seat of the malla kings and later the shah dynasty, and the buildings show both. you can see the old hanuman dhoka palace with its stone guardian, the"
+  },
+  {
+    "type": "blog",
+    "title": "Langtang Valley Adventure",
+    "slug": "langtang-valley-adventure",
+    "thumbnail": "/images/langtang.jpg",
+    "excerpt": "A quiet valley of yak pastures and glaciers, close enough to Kathmandu for a week of true wilderness.",
+    "date": "2024-03-18",
+    "category": "Treks",
+    "keywords": "langtang valley adventure a quiet valley of yak pastures and glaciers, close enough to kathmandu for a week of true wilderness. treks if a guest tells me they have only a week but want real mountains, i send them to langtang. it was one of the first valleys i guided, and it remains the one i return to for myself. why langtang the valley sits just north of kathmandu, close to the tibetan border, and can be reached by a long bus ride to syabrubesi. from there the trail climbs steadily through oak and rhododendron forest to kyanjin"
+  },
+  {
+    "type": "blog",
+    "title": "Mustang: The Last Forbidden Kingdom",
+    "slug": "mustang-forbidden-kingdom",
+    "thumbnail": "/images/mustang.jpg",
+    "excerpt": "Beyond the Himalaya lies Mustang: wind-carved cliffs, Tibetan villages, and the walled city of Lo Manthang.",
+    "date": "2024-10-10",
+    "category": "Culture",
+    "keywords": "mustang: the last forbidden kingdom beyond the himalaya lies mustang: wind-carved cliffs, tibetan villages, and the walled city of lo manthang. culture mustang is the one region in nepal that still feels like a kingdom of its own. tucked behind the annapurna and dhaulagiri ranges on the tibetan plateau, it was closed to outsiders until 1992, and it has guarded its language, religion, and way of life ever since. the road into lo most journeys begin with the flight to jomsom, where the kali gandaki gorge funnels a fierce afternoon wind — i have lea"
+  },
+  {
+    "type": "blog",
+    "title": "Sunrise at Poon Hill, Ghorepani",
+    "slug": "sunrise-at-poon-hill",
+    "thumbnail": "/images/poonhill.jpg",
+    "excerpt": "A short climb in the dark, then Dhaulagiri and the Annapurnas catching fire at dawn.",
+    "date": "2024-09-05",
+    "category": "Treks",
+    "keywords": "sunrise at poon hill, ghorepani a short climb in the dark, then dhaulagiri and the annapurnas catching fire at dawn. treks poon hill is the first trek i take new walkers on, and in twenty-five years it has never lost its magic. at 3,210 metres it is modest by himalayan standards, but the sunrise from the top is one of the great views in nepal. the walk up the usual route starts from tikhedhunga, with a jeep ride for the first stretch, and climbs through ulleri, banthanti, and nangthanti to ghorepani at 2,840 metres. t"
+  },
+  {
+    "type": "blog",
+    "title": "Wildlife Adventures in Chitwan National Park",
+    "slug": "wildlife-in-chitwan",
+    "thumbnail": "/images/chitwan.jpg",
+    "excerpt": "One-horned rhinos, Bengal tigers, and Tharu villages in Nepal's first and finest national park.",
+    "date": "2025-07-05",
+    "category": "Wildlife",
+    "keywords": "wildlife adventures in chitwan national park one-horned rhinos, bengal tigers, and tharu villages in nepal's first and finest national park. wildlife chitwan was nepal's first national park, established in 1973, and it remains the place i send guests who want to see animals rather than peaks. the subtropical lowlands of the terai feel like a different country from the mountains — hot, humid, and alive with sound. into the grasslands the park protects nearly a thousand square kilometres of sal forest, riverine grassland, and oxbow lakes, and the"
   },
   {
     "type": "trek",
     "title": "Annapurna Circuit Trek",
     "slug": "annapurna-circuit",
-    "thumbnail": "/images/treks/annapurna.jpg"
+    "thumbnail": "/images/treks/annapurna.jpg",
+    "excerpt": "A 14-day traverse from Besisahar to Pokhara, crossing Thorong La at 5,416 m through desert, glacier and green valley.",
+    "date": "2025-02-15",
+    "category": "Annapurna",
+    "keywords": "annapurna circuit trek a 14-day traverse from besisahar to pokhara, crossing thorong la at 5,416 m through desert, glacier and green valley. annapurna overview the annapurna circuit is the trek i recommend when someone asks me for the fullest picture of nepal in a single walk. over fourteen days we cross from the rice terraces of the marsyangdi valley into the rain shadow of the himalaya, climb thorong la at 5,416 metres and descend into the tibetan-flavoured landscape around jomsom and kagbeni. few routes pack in that much variety: within a day"
   },
   {
     "type": "trek",
     "title": "Everest Base Camp Trek",
     "slug": "everest-base-camp",
-    "thumbnail": "/images/treks/everest.jpg"
+    "thumbnail": "/images/treks/everest.jpg",
+    "excerpt": "Follow the Dudh Koshi to Everest Base Camp via Namche, Tengboche and Kala Patthar — 14 days deep in the Khumbu.",
+    "date": "2025-01-10",
+    "category": "Everest",
+    "keywords": "everest base camp trek follow the dudh koshi to everest base camp via namche, tengboche and kala patthar — 14 days deep in the khumbu. everest overview i have walked into the khumbu more times than i can count, and the approach to everest base camp still stops me short every season. over fourteen days the trail climbs from the subtropical dudh koshi through rhododendron forest and up into the bare valley of the khumbu, passing sherpa villages that have sent climbers toward everest for seventy years. you sleep in simple teahouses, wake to"
   },
   {
     "type": "trek",
     "title": "Gokyo Lakes Trek",
     "slug": "gokyo-lakes",
-    "thumbnail": "/images/treks/gokyo.jpg"
+    "thumbnail": "/images/treks/gokyo.jpg",
+    "excerpt": "Twelve days to the turquoise Gokyo Lakes, climbing Gokyo Ri for sunrise over Everest, Cho Oyu and the Ngozumpa Glacier.",
+    "date": "2025-05-20",
+    "category": "Everest",
+    "keywords": "gokyo lakes trek twelve days to the turquoise gokyo lakes, climbing gokyo ri for sunrise over everest, cho oyu and the ngozumpa glacier. everest overview if the everest region feels too busy for you, this is the walk i send you on. the gokyo lakes trek follows the same dudh koshi approach as base camp only as far as namche bazaar, then turns west into a quieter valley that climbs beside a chain of glacial lakes to gokyo on the shore of the third lake, at 4,790 metres. twelve days, one high viewpoint, and a fraction of the trekkers you meet"
   },
   {
     "type": "trek",
     "title": "Langtang Valley Trek",
     "slug": "langtang-valley",
-    "thumbnail": "/images/treks/langtang.jpg"
+    "thumbnail": "/images/treks/langtang.jpg",
+    "excerpt": "Eight days through rhododendron forest to Kyanjin Gompa, then the sunrise panorama from Tserko Ri at 4,984 m.",
+    "date": "2025-03-05",
+    "category": "Langtang",
+    "keywords": "langtang valley trek eight days through rhododendron forest to kyanjin gompa, then the sunrise panorama from tserko ri at 4,984 m. langtang overview langtang was the first valley i ever guided, and it remains the trek i send people to when they have a week and want real himalaya without a flight. the langtang valley sits only a day's drive from kathmandu, yet it feels a world away: the trail climbs from subtropical forest of oak, bamboo and rhododendron into a broad glacial valley walled in by langtang lirung at 7,227 metres, with the"
   },
   {
     "type": "trek",
     "title": "Manaslu Circuit Trek",
     "slug": "manaslu-circuit",
-    "thumbnail": "/images/treks/manaslu.jpg"
+    "thumbnail": "/images/treks/manaslu.jpg",
+    "excerpt": "Circle the world's eighth-highest mountain and cross the Larkya La at 5,106 m on a 14-day restricted-area circuit.",
+    "date": "2025-04-12",
+    "category": "Manaslu",
+    "keywords": "manaslu circuit trek circle the world's eighth-highest mountain and cross the larkya la at 5,106 m on a 14-day restricted-area circuit. manaslu overview the manaslu circuit is the trek i would choose over any other if i had fourteen days and one walk left to do. it circles the world's eighth highest mountain through a restricted, lightly trafficked region where the culture shifts from hindu lowland to tibetan buddhist highland within a few days. the budhi gandaki narrows to a slot between sheer walls, slate-roofed stone villages sit on te"
   },
   {
     "type": "trek",
-    "title": "Poon Hill Trek – 2 Days",
+    "title": "Poon Hill Trek",
     "slug": "poonhill",
-    "thumbnail": "/images/poonhill.jpg"
+    "thumbnail": "/images/poonhill.jpg",
+    "excerpt": "Four easy days on the Ghorepani ridge, ending with a classic sunrise over Annapurna and Dhaulagiri from Poon Hill.",
+    "date": "2025-02-15",
+    "category": "Annapurna",
+    "keywords": "poon hill trek four easy days on the ghorepani ridge, ending with a classic sunrise over annapurna and dhaulagiri from poon hill. annapurna overview poon hill is the trek i recommend first to anyone walking in nepal for the first time, and i still love guiding it after all these years. four days from pokhara take you up the bhurungdi khola to the oak and rhododendron ridge of ghorepani, then onto the open grass hilltop of poon hill at 3,210 metres, where more than thirty peaks stand in a line from dhaulagiri in the west to machhapuchh"
   }
 ]

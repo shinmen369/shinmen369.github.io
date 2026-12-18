@@ -1,66 +1,70 @@
 [
   {
     "filename": "image1.jpg",
-    "description": "View from Everest Base Camp"
+    "description": "First light on Everest Base Camp"
   },
   {
     "filename": "image3.jpg",
-    "description": "Annapurna Circuit sunrise"
-  },
-  {
-    "filename": "image2.jpg",
-    "description": "the amazon river"
-  },
-  {
-    "filename": "kathmandu.jpg",
-    "description": "Cultural capital"
-  },
-  {
-    "filename": "bhaktapur.jpg",
-    "description": "Clean City"
-  },
-  {
-    "filename": "mustang.jpg",
-    "description": "Cultural encounter in Mustang"
-  },
-  {
-    "filename": "poonhill.jpg",
-    "description": "annapurna dhaulagiri sunrise"
-  },
-  {
-    "filename": "pokhara.jpg",
-    "description": "tourism hub of nepal"
-  },
-  {
-    "filename": "gosaikunda.jpg",
-    "description": "beautiful lake"
-  },
-  {
-    "filename": "chitwan.jpg",
-    "description": "nature and wildlife"
-  },
-  {
-    "filename": "ghorepani-trail.jpg",
-    "description": "ghorepani trail"
-  },
-  {
-    "filename": "guide-profile.jpg",
-    "description": "chandra in uk"
-  },
-  {
-    "filename": "gurung-village.jpg",
-    "description": "gurung village"
+    "description": "Annapurna Circuit at dawn"
   },
   {
     "filename": "himalayas.jpg",
-    "description": "everest"
+    "description": "Himalayan giants at first light"
+  },
+  {
+    "filename": "kathmandu.jpg",
+    "description": "Kathmandu, the cultural capital"
+  },
+  {
+    "filename": "bhaktapur.jpg",
+    "description": "Bhaktapur Durbar Square"
+  },
+  {
+    "filename": "mustang.jpg",
+    "description": "Across the arid landscapes of Mustang"
+  },
+  {
+    "filename": "poonhill.jpg",
+    "description": "Annapurna–Dhaulagiri sunrise from Poon Hill"
+  },
+  {
+    "filename": "pokhara.jpg",
+    "description": "Pokhara and Phewa Lake"
+  },
+  {
+    "filename": "gosaikunda.jpg",
+    "description": "Gosaikunda's alpine waters"
+  },
+  {
+    "filename": "chitwan.jpg",
+    "description": "Into the wilds of Chitwan"
+  },
+  {
+    "filename": "ghorepani-trail.jpg",
+    "description": "The trail up to Ghorepani"
+  },
+  {
+    "filename": "gurung-village.jpg",
+    "description": "A Gurung village in the hills"
   },
   {
     "filename": "langtang.jpg",
-    "description": "langtang"
+    "description": "Langtang Valley"
+  },
+  {
+    "filename": "safari-sunset.jpg",
+    "description": "Sunset safari in Chitwan"
+  },
+  {
+    "filename": "guide-profile.jpg",
+    "description": "Chandra on the road in the UK"
   },
   {
     "filename": "swiss-alps.jpg",
-    "description": "swiss alps"
+    "description": "The Swiss Alps"
+  },
+  {
+    "filename": "image2.jpg",
+    "description": "Boat on the Amazon River"
   }
 ]

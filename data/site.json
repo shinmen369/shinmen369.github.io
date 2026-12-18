@@ -1,0 +1,55 @@
+{
+  "name": "Chandra Thakuri",
+  "role": "Trek Leader & Mountain Guide",
+  "siteName": "Chandra Thakuri — Trek Leader & Guide, Nepal",
+  "tagline": "Guiding the Himalaya, one trail at a time.",
+  "motto": "Explore. Discover. Experience.",
+  "description": "Chandra Thakuri is a government-certified Nepali trek leader with 25+ years of experience guiding Himalayan treks, cultural tours and wildlife adventures across Nepal.",
+  "location": "Kathmandu, Nepal",
+  "url": "https://www.trekguidenepal.com",
+  "contact": {
+    "email": "info@trekguidenepal.com",
+    "phone": "+977-1234567890",
+    "whatsapp": "+9771234567890"
+  },
+  "socials": [
+    { "name": "Facebook", "icon": "facebook", "url": "https://facebook.com" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://instagram.com" },
+    { "name": "YouTube", "icon": "youtube", "url": "https://youtube.com" },
+    { "name": "X", "icon": "twitter", "url": "https://twitter.com" }
+  ],
+  "stats": [
+    { "value": "25+", "label": "Years on Himalayan trails" },
+    { "value": "6", "label": "Signature treks" },
+    { "value": "5,545 m", "label": "Highest point walked" },
+    { "value": "10", "label": "Stories from the trail" }
+  ],
+  "services": [
+    {
+      "icon": "badge",
+      "title": "Certified & experienced",
+      "text": "Government-trained and licensed, with more than two decades leading groups across every region of Nepal."
+    },
+    {
+      "icon": "shield",
+      "title": "Safety before summits",
+      "text": "Honest pacing, careful acclimatization and the judgement to turn back when the mountain says so."
+    },
+    {
+      "icon": "leaf",
+      "title": "Eco-friendly travel",
+      "text": "Leave-no-trail ethics and community-led tourism that keeps money in the villages you walk through."
+    },
+    {
+      "icon": "users",
+      "title": "Trips built around you",
+      "text": "Solo travelers, families, schools and small groups — every itinerary is shaped to your pace and curiosity."
+    }
+  ],
+  "featuredTreks": [
+    { "slug": "everest-base-camp", "title": "Everest Base Camp Trek" },
+    { "slug": "annapurna-circuit", "title": "Annapurna Circuit Trek" },
+    { "slug": "manaslu-circuit", "title": "Manaslu Circuit Trek" },
+    { "slug": "langtang-valley", "title": "Langtang Valley Trek" }
+  ]
+}

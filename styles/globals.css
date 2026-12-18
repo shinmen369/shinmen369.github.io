@@ -1,31 +1,422 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================================
+   Design tokens — warm parchment, deep forest, saffron
+   ========================================================= */
+@theme {
+  --color-ink: #12160f; /* near-black, warm green tint — headings & dark UI */
+  --color-forest: #17332a; /* deep forest — dark sections */
+  --color-forest-800: #1e4038; /* lighter forest for hover/borders */
+  --color-paper: #f7f4ed; /* warm parchment page background */
+  --color-sand: #e7e0d2; /* hairlines, subtle surfaces */
+  --color-sand-100: #f0ebdf; /* faint fills */
+  --color-saffron: #e7a33c; /* primary accent */
+  --color-saffron-400: #f0b95f; /* hover */
+  --color-rust: #b85c33; /* accent for eyebrows/links on paper */
+  --color-stone: #63605a; /* muted body text */
 }
 
+/* Fonts come from next/font via CSS variables set on the app wrapper,
+   so utilities must inline the var() reference (resolved where used). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+    serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================================
+   Base
+   ========================================================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+      serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background-color: white;
-  color: #111827; /* Tailwind's gray-900 */
+/* =========================================================
+   Layout helpers
+   ========================================================= */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-4xl px-5 sm:px-8;
+  }
+
+  /* Eyebrow: small uppercase label with a leading rule */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-rust;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-70;
+  }
+  .eyebrow-light {
+    @apply text-saffron;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition: all 0.3s ease;
+    transform: scale(1);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition: all 0.3s ease;
+    background: var(--color-saffron);
+    color: var(--color-ink);
+    box-shadow: 0 8px 24px -10px rgba(231, 163, 60, 0.9);
+  }
+  .btn-primary:hover {
+    background: var(--color-saffron-400);
+    box-shadow: 0 12px 28px -10px rgba(231, 163, 60, 0.95);
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+  .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition: all 0.3s ease;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-dark:hover {
+    background: var(--color-forest);
+  }
+  .btn-dark:active {
+    transform: scale(0.97);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(18, 22, 15, 0.2);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+  .btn-ghost-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+  }
+  .btn-ghost-light:hover {
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+  .btn-ghost-light:active {
+    transform: scale(0.97);
+  }
+
+  /* Chips / filter pills */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone transition-all duration-200 hover:border-ink/40 hover:text-ink;
+  }
+  .chip-active {
+    @apply border-ink bg-ink text-paper hover:bg-ink hover:text-paper;
+  }
+
+  /* Cards */
+  .card {
+    @apply overflow-hidden rounded-2xl border border-sand bg-white transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-[0_24px_48px_-24px_rgba(18,22,15,0.35)];
+  }
+
+  /* Animated text link */
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-rust transition-colors hover:text-ink;
+  }
+  .link-arrow svg {
+    @apply transition-transform duration-300;
+  }
+  .group:hover .link-arrow svg,
+  .link-arrow:hover svg {
+    transform: translateX(5px);
+  }
 }
 
-
-/* styles/globals.css */
-.scrollbar-thin {
+/* =========================================================
+   Scroll rows (horizontal carousels)
+   ========================================================= */
+.scroll-row {
   scrollbar-width: thin;
+  scrollbar-color: var(--color-sand) transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-row::-webkit-scrollbar-thumb {
+  background: var(--color-sand);
+  border-radius: 99px;
+}
+.scroll-row::-webkit-scrollbar-thumb:hover {
+  background: var(--color-stone);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   Scroll reveal
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   Hero slider (Ken Burns)
+   ========================================================= */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle film grain for dark hero overlays */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   MDX article typography
+   ========================================================= */
+.mdx-prose {
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: #3c403a;
+}
+.mdx-prose > *:first-child {
+  margin-top: 0;
+}
+.mdx-prose p {
+  margin: 1.15rem 0;
+}
+.mdx-prose h2 {
+  @apply font-display text-2xl font-semibold text-ink md:text-3xl;
+  margin: 2.75rem 0 1rem;
+  scroll-margin-top: 6rem;
+}
+.mdx-prose h3 {
+  @apply font-display text-lg font-semibold text-ink md:text-xl;
+  margin: 2rem 0 0.6rem;
+  scroll-margin-top: 6rem;
+}
+.mdx-prose h4 {
+  @apply font-display text-base font-semibold uppercase tracking-wide text-stone;
+  margin: 1.75rem 0 0.5rem;
+}
+.mdx-prose ul,
+.mdx-prose ol {
+  margin: 1.15rem 0;
+  padding-left: 1.4rem;
+}
+.mdx-prose ul {
+  list-style: disc;
+}
+.mdx-prose ol {
+  list-style: decimal;
+}
+.mdx-prose li {
+  margin: 0.45rem 0;
+  padding-left: 0.25rem;
+}
+.mdx-prose li::marker {
+  color: var(--color-saffron);
+  font-weight: 700;
+}
+.mdx-prose a {
+  @apply font-medium text-rust underline decoration-saffron decoration-2 underline-offset-4 transition-colors hover:text-ink;
+}
+.mdx-prose strong {
+  @apply font-semibold text-ink;
+}
+.mdx-prose em {
+  font-style: italic;
+}
+.mdx-prose blockquote {
+  @apply my-8 rounded-r-2xl border-l-4 border-saffron bg-sand-100 px-6 py-4 font-display text-lg italic text-ink/85;
+}
+.mdx-prose hr {
+  @apply my-10 border-sand;
+}
+.mdx-prose img {
+  @apply my-8 rounded-2xl;
+}
+.mdx-prose code {
+  @apply rounded bg-sand px-1.5 py-0.5 font-mono text-[0.9em] text-ink;
+}
+.mdx-prose pre {
+  @apply my-6 overflow-x-auto rounded-2xl bg-ink p-5 text-sm leading-relaxed text-paper;
+}
+.mdx-prose pre code {
+  @apply bg-transparent p-0 text-paper;
+}
+.mdx-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.mdx-prose th {
+  @apply border-b-2 border-ink bg-sand-100 px-4 py-2.5 text-left font-semibold text-ink;
+}
+.mdx-prose td {
+  @apply border-b border-sand px-4 py-2.5;
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kenburns,
+  .fade-up {
+    animation: none;
+  }
+  .reveal,
+  .card,
+  .card-hover {
+    transition-duration: 0.01ms;
+  }
 }

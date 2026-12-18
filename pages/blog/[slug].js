@@ -1,67 +1,37 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
+import Link from "next/link";
+import Image from "next/image";
 import { serialize } from "next-mdx-remote/serialize";
 import { MDXRemote } from "next-mdx-remote";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import Image from "next/image";
-import Link from "next/link";
-import { useRef } from "react";
-
-// Helper: get other blogs (excluding current blog)
-const getOtherBlogs = (currentSlug) => {
-  const blogDir = path.join(process.cwd(), "blogs");
-  return fs.readdirSync(blogDir)
-    .filter(filename => filename !== `${currentSlug}.mdx` && filename !== `${currentSlug}.md`)
-    .map(filename => {
-      const slug = filename.replace(/\.mdx?$/, "");
-      const content = fs.readFileSync(path.join(blogDir, filename), "utf-8");
-      const { data, content: body } = matter(content);
-      const excerpt = data.excerpt || body.split('\n').find(Boolean)?.slice(0, 100) || '';
-      return {
-        slug,
-        title: data.title,
-        thumbnail: data.thumbnail || "/images/himalayas.jpg",
-        excerpt,
-      };
-    });
-};
-
-// Helper: get other treks (exclude current blog slug just in case)
-const getOtherTreks = () => {
-  const trekDir = path.join(process.cwd(), "treks");
-  return fs.readdirSync(trekDir)
-    .map(filename => {
-      const slug = filename.replace(".mdx", "");
-      const content = fs.readFileSync(path.join(trekDir, filename), "utf-8");
-      const { data, content: body } = matter(content);
-      const excerpt = data.excerpt || body.split('\n').find(Boolean)?.slice(0, 100) || '';
-      return {
-        slug,
-        title: data.title,
-        thumbnail: data.thumbnail || "/images/himalayas.jpg",
-        excerpt,
-      };
-    });
-};
+import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
+import Seo from "@/components/Seo";
+import Reveal from "@/components/Reveal";
+import BlogCard from "@/components/BlogCard";
+import ScrollRow from "@/components/ScrollRow";
+import CtaBand from "@/components/CtaBand";
+import site from "@/data/site.json";
+import { getAllBlogs, getAdjacent, getBlogBySlug } from "@/lib/content";
+import { formatDate } from "@/lib/utils";
 
 export async function getStaticPaths() {
   const files = fs.readdirSync(path.join(process.cwd(), "blogs"));
-  const paths = files.map((filename) => ({
-    params: { slug: filename.replace(/\.mdx?$/, "") },
-  }));
-  return { paths, fallback: false };
+  return {
+    paths: files.map((file) => ({
+      params: { slug: file.replace(/\.mdx?$/, "") },
+    })),
+    fallback: false,
+  };
 }
 
 export async function getStaticProps({ params: { slug } }) {
-  const fileExt = fs.existsSync(path.join(process.cwd(), "blogs", `${slug}.mdx`)) ? "mdx" : "md";
-  const filePath = path.join(process.cwd(), "blogs", `${slug}.${fileExt}`);
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-  const { data: frontmatter, content } = matter(fileContent);
+  const post = getBlogBySlug(slug);
+  if (!post) return { notFound: true };
 
-  const mdxSource = await serialize(content, {
+  const mdxSource = await serialize(post.content, {
     mdxOptions: {
       remarkPlugins: [remarkGfm],
       rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
@@ -69,157 +39,225 @@ export async function getStaticProps({ params: { slug } }) {
     },
   });
 
-  const otherBlogs = getOtherBlogs(slug).slice(0, 10);
-  const otherTreks = getOtherTreks().slice(0, 10);
+  const all = getAllBlogs().map(({ content, ...p }) => p);
+  const { prev, next } = getAdjacent(all, slug);
 
   return {
     props: {
-      frontmatter,
+      slug,
+      frontmatter: post.frontmatter,
+      readTime: post.readTime,
       mdxSource,
-      otherBlogs,
-      otherTreks,
+      related: all.filter((p) => p.slug !== slug).slice(0, 6),
+      prev,
+      next,
     },
   };
 }
 
-export default function BlogPost({ frontmatter, mdxSource, otherBlogs, otherTreks }) {
-  const blogScrollRef = useRef(null);
-  const trekScrollRef = useRef(null);
-
-  const scrollLeft = (ref) => {
-    if (ref.current) ref.current.scrollBy({ left: -620, behavior: "smooth" });
-  };
-
-  const scrollRight = (ref) => {
-    if (ref.current) ref.current.scrollBy({ left: 620, behavior: "smooth" });
-  };
+export default function BlogPost({
+  slug,
+  frontmatter,
+  readTime,
+  mdxSource,
+  related,
+  prev,
+  next,
+}) {
+  const chipClass =
+    {
+      Treks: "bg-saffron text-ink",
+      Culture: "bg-forest text-paper",
+      Nature: "bg-emerald-700 text-paper",
+      Wildlife: "bg-rust text-paper",
+      "Travel Tips": "bg-ink text-paper",
+    }[frontmatter.category] || "bg-ink text-paper";
 
   return (
-    <div className="bg-white text-gray-900 min-h-screen p-6 max-w-7xl mx-auto">
-      <Link href="/blogs" className="text-blue-600 hover:underline mb-4 block">
-        ← Back to Blogs
-      </Link>
+    <>
+      <Seo
+        title={frontmatter.title}
+        description={frontmatter.excerpt}
+        path={`/blog/${slug}`}
+        image={frontmatter.thumbnail}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: frontmatter.title,
+          description: frontmatter.excerpt,
+          image: frontmatter.thumbnail,
+          datePublished: frontmatter.date,
+          author: { "@type": "Person", name: site.name },
+          publisher: { "@type": "Person", name: site.name },
+        }}
+      />
 
-      <h1 className="text-3xl font-bold mb-2">{frontmatter.title}</h1>
-      <p className="text-gray-600 text-sm mb-6">{frontmatter.date}</p>
+      <article className="pb-4">
+        {/* Header */}
+        <header className="noise relative overflow-hidden bg-forest pt-32 text-paper md:pt-40">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-forest"
+          />
+          <div className="container-x relative max-w-4xl pb-12 md:pb-16">
+            <Link
+              href="/blogs"
+              className="mb-8 flex w-fit items-center gap-2 text-sm font-medium text-paper/70 transition-colors hover:text-saffron"
+            >
+              <ArrowLeft size={16} />
+              Back to the journal
+            </Link>
 
-      <div className="w-full mb-6">
-        <Image
-          src={frontmatter.thumbnail}
-          alt={frontmatter.title}
-          width={1200}
-          height={500}
-          className="w-full h-auto rounded shadow"
-        />
-      </div>
+            <span
+              className={`inline-block rounded-full px-3.5 py-1.5 text-[0.65rem] font-bold uppercase tracking-wider ${chipClass}`}
+            >
+              {frontmatter.category}
+            </span>
 
-      <article className="prose prose-lg max-w-none">
-        <MDXRemote {...mdxSource} />
+            <h1 className="mt-5 font-display text-3xl font-semibold leading-[1.08] md:text-5xl">
+              {frontmatter.title}
+            </h1>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-paper/70">
+              <span className="flex items-center gap-2">
+                <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-saffron/70">
+                  <Image
+                    src="/images/profilepic.jpg"
+                    alt={site.name}
+                    fill
+                    sizes="32px"
+                    className="object-cover"
+                  />
+                </span>
+                {site.name}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CalendarDays size={15} className="text-saffron" />
+                {formatDate(frontmatter.date)}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock size={15} className="text-saffron" />
+                {readTime}
+              </span>
+            </div>
+          </div>
+        </header>
+
+        {/* Hero image */}
+        <div className="container-x -mt-6">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-3xl border border-sand shadow-[0_30px_60px_-30px_rgba(18,22,15,0.4)]">
+            <Image
+              src={frontmatter.thumbnail}
+              alt={frontmatter.title}
+              fill
+              priority
+              sizes="(max-width: 1280px) 92vw, 1152px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="container-x max-w-3xl py-12 md:py-16">
+          <Reveal>
+            <p className="border-l-4 border-saffron pl-5 font-display text-lg italic leading-relaxed text-ink/80 md:text-xl">
+              {frontmatter.excerpt}
+            </p>
+            <div className="mdx-prose mt-10">
+              <MDXRemote {...mdxSource} />
+            </div>
+          </Reveal>
+
+          {/* Author box */}
+          <Reveal className="mt-14 rounded-3xl border border-sand bg-white p-7 md:p-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-4 ring-saffron/40">
+                <Image
+                  src="/images/profilepic.jpg"
+                  alt={site.name}
+                  fill
+                  sizes="80px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rust">
+                  Written by
+                </p>
+                <p className="mt-1 font-display text-xl font-semibold">
+                  {site.name}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone">
+                  Government-certified trek leader with 25+ years on Nepal&rsquo;s
+                  trails.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Link href="/about" className="btn-ghost !px-5 !py-2.5 text-xs">
+                  About me
+                </Link>
+                <Link href="/contact" className="btn-primary !px-5 !py-2.5 text-xs">
+                  Trek with me
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Prev / next */}
+          <nav
+            aria-label="Post navigation"
+            className="mt-10 grid gap-4 sm:grid-cols-2"
+          >
+            {prev ? (
+              <Link
+                href={`/blog/${prev.slug}`}
+                className="group rounded-2xl border border-sand bg-white p-5 transition-all hover:-translate-y-1 hover:border-ink/25"
+              >
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone">
+                  <ArrowLeft size={14} className="text-saffron" />
+                  Newer story
+                </span>
+                <span className="mt-2 block font-display text-base font-semibold leading-snug transition-colors group-hover:text-rust">
+                  {prev.frontmatter.title}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link
+                href={`/blog/${next.slug}`}
+                className="group rounded-2xl border border-sand bg-white p-5 text-right transition-all hover:-translate-y-1 hover:border-ink/25"
+              >
+                <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-wider text-stone">
+                  Older story
+                  <ArrowRight size={14} className="text-saffron" />
+                </span>
+                <span className="mt-2 block font-display text-base font-semibold leading-snug transition-colors group-hover:text-rust">
+                  {next.frontmatter.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        </div>
       </article>
 
-      {/* Other Blogs Section */}
-      <section className="mt-12">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Other Blogs</h2>
-          <div className="space-x-2 hidden md:block">
-            <button
-              onClick={() => scrollLeft(blogScrollRef)}
-              className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
-            >
-              ◀
-            </button>
-            <button
-              onClick={() => scrollRight(blogScrollRef)}
-              className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
-            >
-              ▶
-            </button>
-          </div>
-        </div>
-        <div className="overflow-x-auto relative">
-          <ul
-            ref={blogScrollRef}
-            className="flex gap-4 md:gap-6 overflow-x-scroll scrollbar-thin scrollbar-thumb-gray-400 scroll-smooth"
+      {/* Related */}
+      {related.length > 0 && (
+        <div className="border-t border-sand bg-white py-14">
+          <ScrollRow
+            title="More from the journal"
+            action={{ href: "/blogs", label: "All stories" }}
           >
-            {otherBlogs.map(({ slug, title, thumbnail, excerpt }) => (
-              <li
-                key={slug}
-                className="min-w-[300px] max-w-[300px] shrink-0 bg-white border rounded shadow p-3"
-              >
-                <Link href={`/blog/${slug}`} className="block w-full h-40 relative mb-2">
-                  <Image
-                    src={thumbnail}
-                    alt={title}
-                    fill
-                    className="object-cover rounded shadow"
-                  />
-                </Link>
-                <div>
-                  <Link
-                    href={`/blog/${slug}`}
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
-                    {title}
-                  </Link>
-                  <p className="text-sm text-gray-600 line-clamp-3">{excerpt}</p>
-                </div>
-              </li>
+            {related.map((post) => (
+              <BlogCard key={post.slug} post={post} compact />
             ))}
-          </ul>
+          </ScrollRow>
         </div>
-      </section>
+      )}
 
-      {/* Other Treks Section */}
-      <section className="mt-12">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Other Treks</h2>
-          <div className="space-x-2 hidden md:block">
-            <button
-              onClick={() => scrollLeft(trekScrollRef)}
-              className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
-            >
-              ◀
-            </button>
-            <button
-              onClick={() => scrollRight(trekScrollRef)}
-              className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
-            >
-              ▶
-            </button>
-          </div>
-        </div>
-        <div className="overflow-x-auto relative">
-          <ul
-            ref={trekScrollRef}
-            className="flex gap-4 md:gap-6 overflow-x-scroll scrollbar-thin scrollbar-thumb-gray-400 scroll-smooth"
-          >
-            {otherTreks.map(({ slug, title, thumbnail, excerpt }) => (
-              <li
-                key={slug}
-                className="min-w-[300px] max-w-[300px] shrink-0 bg-white border rounded shadow p-3"
-              >
-                <Link href={`/travel/${slug}`} className="block w-full h-40 relative mb-2">
-                  <Image
-                    src={thumbnail}
-                    alt={title}
-                    fill
-                    className="object-cover rounded shadow"
-                  />
-                </Link>
-                <div>
-                  <Link
-                    href={`/travel/${slug}`}
-                    className="font-semibold text-blue-600 hover:underline"
-                  >
-                    {title}
-                  </Link>
-                  <p className="text-sm text-gray-600 line-clamp-3">{excerpt}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </div>
+      <CtaBand />
+    </>
   );
 }

@@ -1,14 +1,26 @@
 [
   {
-    "filename": "slide1.jpg",
-    "caption": "Explore the Himalayas"
+    "src": "/images/slider/slide1.jpg",
+    "eyebrow": "Nepal · Himalaya",
+    "title": "Where the trail meets the sky",
+    "subtitle": "Small groups, big mountains, and a guide who knows every step of the way."
   },
   {
-    "filename": "slide2.jpg",
-    "caption": "Adventure Beyond Limits"
+    "src": "/images/slider/slide2.jpg",
+    "eyebrow": "25+ years guiding",
+    "title": "Walk with someone who calls it home",
+    "subtitle": "Born in the Annapurna hills, government-certified, and endlessly curious about your story."
   },
   {
-    "filename": "slide3.jpg",
-    "caption": "Guided Treks with a Local Expert"
+    "src": "/images/slider/slide3.jpg",
+    "eyebrow": "Signature treks",
+    "title": "Adventure beyond limits",
+    "subtitle": "Everest Base Camp, Annapurna Circuit, Manaslu, Langtang and more — at your pace."
+  },
+  {
+    "src": "/images/himalayas.jpg",
+    "eyebrow": "Four seasons, one range",
+    "title": "The mountains are calling",
+    "subtitle": "Sunrise viewpoints, sacred lakes, ancient villages and quiet valleys."
   }
 ]
